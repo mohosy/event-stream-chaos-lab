@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Stream Chaos Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <p class="eyebrow">Streaming Reliability</p>
+        <h1>Event Stream Chaos Lab</h1>
+        <p class="desc">Stress an event pipeline with lag spikes, broker failures, and consumer slowdowns.</p>
+
+        <div class="card">
+          <h2>Stream Configuration</h2>
+          <label>Ingress EPS
+            <input id="epsInput" type="range" min="50" max="2000" step="10" value="620" />
+            <span id="epsValue">620</span>
+          </label>
+          <label>Consumers
+            <input id="consumersInput" type="range" min="1" max="16" step="1" value="6" />
+            <span id="consumersValue">6</span>
+          </label>
+          <label>Retry Budget
+            <input id="retryInput" type="range" min="0" max="6" step="1" value="3" />
+            <span id="retryValue">3</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Chaos Controls</h2>
+          <div class="row">
+            <button id="startBtn">Start</button>
+            <button id="pauseBtn">Pause</button>
+          </div>
+          <div class="row">
+            <button id="brokerBtn">Broker Fault</button>
+            <button id="consumerBtn">Consumer Slowdown</button>
+          </div>
+          <button id="resetBtn">Reset</button>
+        </div>
+
+        <div class="card metrics">
+          <h2>Pipeline KPIs</h2>
+          <p>Backlog: <strong id="backlogText">0</strong></p>
+          <p>Processed: <strong id="processedText">0</strong></p>
+          <p>Retry Queue: <strong id="retryQueueText">0</strong></p>
+          <p>Data Loss: <strong id="lossText">0</strong></p>
+        </div>
+      </section>
+
+      <section class="viz-wrap">
+        <canvas id="viz" width="980" height="620"></canvas>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
