@@ -15,3 +15,5 @@ A streaming reliability simulator for testing backlog growth, retries, and data 
 
 ## Run
 Open `index.html` in a browser.
+
+Review seed note: used for PR review workflow validation.
